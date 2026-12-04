@@ -63,7 +63,6 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             gcc-c++ \
@@ -72,8 +71,6 @@ jobs:
             python3 \
             wget \
             which
-          dnf clean all
-          rm -rf /var/cache/yum
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -120,9 +117,6 @@ jobs:
             python \
             wget \
             which
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -162,7 +156,6 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             gcc-c++ \
@@ -171,8 +164,6 @@ jobs:
             python3 \
             wget \
             which
-          dnf clean all
-          rm -rf /var/cache/yum
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -250,7 +241,6 @@ jobs:
         id: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q up
           zypper -n -q in --no-recommends \
             ca-certificates \
             gcc-c++ \
@@ -259,7 +249,6 @@ jobs:
             python3 \
             wget \
             which
-          zypper -n -q cc -a
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -301,8 +290,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
@@ -310,8 +297,6 @@ jobs:
             openjdk-25-jre-headless \
             python-is-python3 \
             wget
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -q \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-amd64.deb
@@ -355,8 +340,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
@@ -364,8 +347,6 @@ jobs:
             openjdk-25-jre-headless \
             python-is-python3 \
             wget
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -q \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-arm64.deb
