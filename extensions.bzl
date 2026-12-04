@@ -41,9 +41,9 @@ load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 def _non_module_deps_implementation(_ctx):
     http_archive(
         name = "google_bazel_common",
-        sha256 = "801b1b4d6b80de5e55af60b4af52507fc80614ab7f43ed5ef22bca56436c97ea",
-        strip_prefix = "bazel-common-97238bb45f58d8276d54e0ae57815ec47971459e",
-        urls = ["https://github.com/google/bazel-common/archive/97238bb45f58d8276d54e0ae57815ec47971459e.tar.gz"],
+        sha256 = "9a3de4bf6b8cccb4ff3ee747009dbeaa646031f54313524f74e9d5552ebac5a5",
+        strip_prefix = "bazel-common-67e8855c0ec46d40fae349ac6c123e277e77e46f",
+        urls = ["https://github.com/google/bazel-common/archive/67e8855c0ec46d40fae349ac6c123e277e77e46f.tar.gz"],
     )
 
 non_module_deps = module_extension(
