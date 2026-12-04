@@ -59,7 +59,7 @@ java_library(
     name = "rvo",
     srcs = [":srcs"],
     visibility = ["//visibility:public"],
-    deps = ["@rvojava_maven//:org_apache_commons_commons_math3"],
+    deps = ["@commons_math3//jar"],
 )
 
 javadoc_library(
@@ -67,7 +67,7 @@ javadoc_library(
     srcs = [":srcs"],
     external_javadoc_links = ["https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/"],
     tags = ["requires-network"],
-    deps = ["@rvojava_maven//:org_apache_commons_commons_math3"],
+    deps = ["@commons_math3//jar"],
 )
 
 pkg_files(
