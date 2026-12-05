@@ -34,15 +34,36 @@
 # <https://gamma.cs.unc.edu/RVO2/>
 #
 
+brew 'actionlint'
 brew 'bazelisk', conflicts_with: ['bazel']
 brew 'buildifier'
 brew 'buildozer'
+brew 'check-jsonschema'
 brew 'cmake'
+brew 'codespell'
 brew 'git'
 brew 'google-java-format'
+brew 'hadolint'
 brew 'jsonlint'
+brew 'lizard'
 brew 'markdownlint-cli'
 brew 'ninja'
 brew 'openjdk'
+brew 'pre-commit'
 brew 'python'
+brew 'reuse'
+brew 'shellcheck'
+brew 'uv'
 brew 'yamllint'
+
+uv 'cffconvert'
+
+vscode 'bazelbuild.vscode-bazel'
+vscode 'editorconfig.editorconfig'
+vscode 'ms-vscode.cmake-tools'
+vscode 'ms-vscode.vscode-markdown-notebook'
+vscode 'ms-vscode-remote.remote-containers'
+vscode 'redhat.java'
+vscode 'redhat.vscode-yaml'
+vscode 'vscjava.vscode-gradle'
+vscode 'vscjava.vscode-java-debug'
