@@ -61,7 +61,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
     file \
     git \
     gnupg \
-    jsonlint \
     make \
     markdownlint \
     nano \
