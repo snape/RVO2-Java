@@ -60,6 +60,9 @@ repos:
     hooks:
       - id: codespell
         name: codespell
+        args:
+          - -L
+          - errorprone
 
   - repo: https://github.com/hadolint/hadolint
     rev: v2.15.1
