@@ -65,10 +65,10 @@ jobs:
       - name: setup
         run: echo "JAVA_HOME=$JAVA_HOME_25_X64" >> "$GITHUB_ENV"
       - name: initialize codeql
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.6
         with:
           languages: java
       - name: autobuild
-        uses: github/codeql-action/autobuild@v4.39.5
+        uses: github/codeql-action/autobuild@v4.39.6
       - name: perform codeql analysis
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.6
