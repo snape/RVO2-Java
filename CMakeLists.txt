@@ -36,19 +36,26 @@
 
 cmake_minimum_required(VERSION 3.26)
 
-project(RVOJava
+project(
+  RVOJava
   VERSION 2.0.0
   DESCRIPTION "Optimal Reciprocal Collision Avoidance for Java"
   HOMEPAGE_URL https://gamma.cs.unc.edu/RVO2/
-  LANGUAGES NONE)
+  LANGUAGES NONE
+)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-  # cmake-lint: disable=C0301
-  set(CMAKE_BUILD_TYPE Release CACHE STRING
+  set(
+    CMAKE_BUILD_TYPE
+    Release
+    CACHE STRING
     "Choose the type of build; options are Debug Release RelWithDebInfo MinSizeRel None"
-    FORCE)
-  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY
-    STRINGS Debug Release RelWithDebInfo MinSizeRel None)
+    FORCE
+  )
+  set_property(
+    CACHE CMAKE_BUILD_TYPE
+    PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel None
+  )
 endif()
 
 include(CTest)
@@ -68,39 +75,52 @@ file(MAKE_DIRECTORY "${CMAKE_JAVA_TARGET_OUTPUT_DIR}")
 if(NOT RVOJava_COMMONS_MATH3_JAR_FILE)
   include(FetchContent)
 
-  # cmake-lint: disable=C0301
-  FetchContent_Declare(org_apache_commons_commons_math3
+  FetchContent_Declare(
+    org_apache_commons_commons_math3
     DOWNLOAD_NO_EXTRACT ON
     URL
       https://repo1.maven.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar
       https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar
-    URL_HASH SHA256=1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308
+    URL_HASH
+      SHA256=1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308
   )
 
   FetchContent_MakeAvailable(org_apache_commons_commons_math3)
 
-  find_jar(RVOJava_COMMONS_MATH3_JAR_FILE
+  find_jar(
+    RVOJava_COMMONS_MATH3_JAR_FILE
     NAMES commons-math3
     PATHS "${org_apache_commons_commons_math3_SOURCE_DIR}"
-    VERSIONS 3.6.1)
+    VERSIONS 3.6.1
+  )
 
   if(RVOJava_COMMONS_MATH3_JAR_FILE)
-    message(STATUS
-      "Found commons-math3 JAR file: ${RVOJava_COMMONS_MATH3_JAR_FILE}")
+    message(
+      STATUS
+      "Found commons-math3 JAR file: ${RVOJava_COMMONS_MATH3_JAR_FILE}"
+    )
     mark_as_advanced(RVOJava_COMMONS_MATH3_JAR_FILE)
   else()
     message(FATAL_ERROR "Could NOT find commons-math3 JAR file")
   endif()
 endif()
 
-configure_file("${RVOJava_COMMONS_MATH3_JAR_FILE}"
-  "${CMAKE_JAVA_TARGET_OUTPUT_DIR}" COPYONLY)
+configure_file(
+  "${RVOJava_COMMONS_MATH3_JAR_FILE}"
+  "${CMAKE_JAVA_TARGET_OUTPUT_DIR}"
+  COPYONLY
+)
 
-get_filename_component(RVOJava_COMMONS_MATH3_JAR_FILE_NAME
-  "${RVOJava_COMMONS_MATH3_JAR_FILE}" NAME)
+get_filename_component(
+  RVOJava_COMMONS_MATH3_JAR_FILE_NAME
+  "${RVOJava_COMMONS_MATH3_JAR_FILE}"
+  NAME
+)
 
-list(APPEND CMAKE_JAVA_INCLUDE_PATH
-  "${CMAKE_JAVA_TARGET_OUTPUT_DIR}/${RVOJava_COMMONS_MATH3_JAR_FILE_NAME}")
+list(
+  APPEND CMAKE_JAVA_INCLUDE_PATH
+  "${CMAKE_JAVA_TARGET_OUTPUT_DIR}/${RVOJava_COMMONS_MATH3_JAR_FILE_NAME}"
+)
 
 set(RVOJava_DIR share/cmake/${PROJECT_NAME})
 set(RVOJava_DOC_DIR share/doc/${PROJECT_NAME})
@@ -117,28 +137,34 @@ add_subdirectory(blocks/src/main/java)
 add_subdirectory(circle/src/main/java)
 
 if(ENABLE_INSTALLATION)
-  install(FILES LICENSE
-    COMPONENT runtime
-    DESTINATION ${RVOJava_DOC_DIR})
+  install(FILES LICENSE COMPONENT runtime DESTINATION ${RVOJava_DOC_DIR})
 
-  install(FILES "${RVOJava_COMMONS_MATH3_JAR_FILE}"
+  install(
+    FILES "${RVOJava_COMMONS_MATH3_JAR_FILE}"
     COMPONENT runtime
-    DESTINATION share/java)
+    DESTINATION share/java
+  )
 
   include(CMakePackageConfigHelpers)
 
   configure_package_config_file(
-    ${PROJECT_NAME}Config.cmake.in ${PROJECT_NAME}Config.cmake
-    INSTALL_DESTINATION ${RVOJava_DIR})
+    ${PROJECT_NAME}Config.cmake.in
+    ${PROJECT_NAME}Config.cmake
+    INSTALL_DESTINATION ${RVOJava_DIR}
+  )
 
-  write_basic_package_version_file(${PROJECT_NAME}ConfigVersion.cmake
-    COMPATIBILITY SameMajorVersion)
+  write_basic_package_version_file(
+    ${PROJECT_NAME}ConfigVersion.cmake
+    COMPATIBILITY SameMajorVersion
+  )
 
-  install(FILES
-    "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
-    "${PROJECT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+  install(
+    FILES
+      "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+      "${PROJECT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
     COMPONENT development
-    DESTINATION ${RVOJava_DIR})
+    DESTINATION ${RVOJava_DIR}
+  )
 endif()
 
 option(ENABLE_PACKAGING "Enable packaging" ${PROJECT_IS_TOP_LEVEL})
@@ -157,9 +183,16 @@ if(ENABLE_PACKAGING)
   set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE")
   set(CPACK_STRIP_FILES ON)
 
-  set(CPACK_SOURCE_IGNORE_FILES
-    _build/ \\\\.git/ \\\\.gitattributes \\\\.github/ \\\\.gitignore bazel-
-    Brewfile)
+  set(
+    CPACK_SOURCE_IGNORE_FILES
+    _build/
+    \\\\.git/
+    \\\\.gitattributes
+    \\\\.github/
+    \\\\.gitignore
+    bazel-
+    Brewfile
+  )
   set(CPACK_SOURCE_STRIP_FILES ON)
 
   set(CPACK_DEBIAN_COMPRESSION_TYPE zstd)
@@ -178,7 +211,10 @@ if(ENABLE_PACKAGING)
   set(CPACK_RPM_FILE_NAME RPM-DEFAULT)
   set(CPACK_RPM_PACKAGE_ARCHITECTURE noarch)
   set(CPACK_RPM_PACKAGE_LICENSE "ASL 2.0")
-  set(CPACK_RPM_PACKAGE_REQUIRES "apache-commons-math >= 3.6.1, java-headless >= 25")
+  set(
+    CPACK_RPM_PACKAGE_REQUIRES
+    "apache-commons-math >= 3.6.1, java-headless >= 25"
+  )
   set(CPACK_RPM_PACKAGE_URL ${PROJECT_HOMEPAGE_URL})
 
   include(CPack)

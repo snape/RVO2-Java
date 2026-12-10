@@ -144,6 +144,8 @@ and on a daily schedule:
 - [`.github/workflows/gradle.yml`](.github/workflows/gradle.yml): builds and tests
   with Gradle on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
+- [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
+  CMake file formatting with gersemi.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
@@ -256,6 +258,8 @@ treated as errors in CI:
 - **NullAway**: null safety enforcement via ErrorProne with
   `NullAway:AnnotatedPackages = edu.unc.cs.gamma.rvo`
 - **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
+  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for Java via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`

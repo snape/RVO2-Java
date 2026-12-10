@@ -38,23 +38,29 @@ option(BUILD_EXAMPLES "Build examples" ${PROJECT_IS_TOP_LEVEL})
 
 if(BUILD_EXAMPLES)
   get_target_property(RVOJava_RVOJava_JAR_FILE RVOJava JAR_FILE)
-  get_filename_component(RVOJava_RVOJava_JAR_FILE_NAME "${RVOJava_RVOJava_JAR_FILE}"
-    NAME)
+  get_filename_component(
+    RVOJava_RVOJava_JAR_FILE_NAME
+    "${RVOJava_RVOJava_JAR_FILE}"
+    NAME
+  )
 
   configure_file(Blocks.MANIFEST.MF.in Blocks.MANIFEST.MF)
 
-  add_jar(Blocks
+  add_jar(
+    Blocks
     SOURCES ${RVOJava_JAR_CLASSES_PREFIX}/examples/Blocks.java
     INCLUDE_JARS RVOJava
     ENTRY_POINT ${RVOJava_PACKAGE_NAME}.examples.Blocks
     OUTPUT_NAME blocks
-    MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/Blocks.MANIFEST.MF")
+    MANIFEST
+    "${CMAKE_CURRENT_BINARY_DIR}/Blocks.MANIFEST.MF"
+  )
 
   get_target_property(RVOJava_BLOCKS_JAR_FILE Blocks JAR_FILE)
 
-  add_test(NAME Blocks
-    COMMAND "${Java_JAVA_EXECUTABLE}" -jar "${RVOJava_BLOCKS_JAR_FILE}")
-  set_tests_properties(Blocks PROPERTIES
-    LABELS medium
-    TIMEOUT 60)
+  add_test(
+    NAME Blocks
+    COMMAND "${Java_JAVA_EXECUTABLE}" -jar "${RVOJava_BLOCKS_JAR_FILE}"
+  )
+  set_tests_properties(Blocks PROPERTIES LABELS medium TIMEOUT 60)
 endif()
