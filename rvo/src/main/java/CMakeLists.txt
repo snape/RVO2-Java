@@ -36,7 +36,8 @@
 
 configure_file(RVO.MANIFEST.MF.in RVO.MANIFEST.MF)
 
-add_jar(RVOJava
+add_jar(
+  RVOJava
   SOURCES
     ${RVOJava_JAR_CLASSES_PREFIX}/Agent.java
     ${RVOJava_JAR_CLASSES_PREFIX}/KdTree.java
@@ -45,37 +46,43 @@ add_jar(RVOJava
     ${RVOJava_JAR_CLASSES_PREFIX}/package-info.java
     ${RVOJava_JAR_CLASSES_PREFIX}/RVOMath.java
     ${RVOJava_JAR_CLASSES_PREFIX}/Simulator.java
-  MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/RVO.MANIFEST.MF"
+    MANIFEST
+    "${CMAKE_CURRENT_BINARY_DIR}/RVO.MANIFEST.MF"
   VERSION ${PROJECT_VERSION}
-  OUTPUT_NAME rvo)
+  OUTPUT_NAME rvo
+)
 
-export_jars(TARGETS RVOJava
+export_jars(
+  TARGETS RVOJava
   NAMESPACE ${PROJECT_NAME}::
-  FILE "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Targets.cmake")
+  FILE "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Targets.cmake"
+)
 
 if(ENABLE_INSTALLATION)
   if(WIN32)
-    set_target_properties(RVOJava PROPERTIES
-      INSTALL_DESTINATION share/java)
+    set_target_properties(RVOJava PROPERTIES INSTALL_DESTINATION share/java)
     get_target_property(RVOJava_RVOJava_JAR_FILE RVOJava JAR_FILE)
-    install(FILES "${RVOJava_RVOJava_JAR_FILE}"
+    install(
+      FILES "${RVOJava_RVOJava_JAR_FILE}"
       DESTINATION share/java
-      COMPONENT runtime)
+      COMPONENT runtime
+    )
   else()
-    install_jar(RVOJava
-      DESTINATION share/java
-      COMPONENT runtime)
+    install_jar(RVOJava DESTINATION share/java COMPONENT runtime)
   endif()
 
-  install_jar_exports(TARGETS RVOJava
+  install_jar_exports(
+    TARGETS RVOJava
     NAMESPACE ${PROJECT_NAME}::
     FILE ${PROJECT_NAME}Targets.cmake
     DESTINATION ${RVOJava_DIR}
-    COMPONENT development)
+    COMPONENT development
+  )
 endif()
 
 if(BUILD_DOCUMENTATION AND ENABLE_INSTALLATION)
-  create_javadoc(api
+  create_javadoc(
+    api
     PACKAGES ${RVOJava_PACKAGE_NAME}
     SOURCEPATH "${CMAKE_CURRENT_SOURCE_DIR}"
     CLASSPATH "${CMAKE_JAVA_INCLUDE_PATH}"
@@ -83,5 +90,6 @@ if(BUILD_DOCUMENTATION AND ENABLE_INSTALLATION)
     DOCTITLE "RVO2 Library Java"
     AUTHOR ON
     USE ON
-    VERSION ON)
+    VERSION ON
+  )
 endif()

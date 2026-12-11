@@ -38,23 +38,29 @@ option(BUILD_EXAMPLES "Build examples" ${PROJECT_IS_TOP_LEVEL})
 
 if(BUILD_EXAMPLES)
   get_target_property(RVOJava_RVOJava_JAR_FILE RVOJava JAR_FILE)
-  get_filename_component(RVOJava_RVOJava_JAR_FILE_NAME "${RVOJava_RVOJava_JAR_FILE}"
-    NAME)
+  get_filename_component(
+    RVOJava_RVOJava_JAR_FILE_NAME
+    "${RVOJava_RVOJava_JAR_FILE}"
+    NAME
+  )
 
   configure_file(Circle.MANIFEST.MF.in Circle.MANIFEST.MF)
 
-  add_jar(Circle
+  add_jar(
+    Circle
     SOURCES ${RVOJava_JAR_CLASSES_PREFIX}/examples/Circle.java
     INCLUDE_JARS RVOJava
     ENTRY_POINT ${RVOJava_PACKAGE_NAME}.examples.Circle
     OUTPUT_NAME circle
-    MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/Circle.MANIFEST.MF")
+    MANIFEST
+    "${CMAKE_CURRENT_BINARY_DIR}/Circle.MANIFEST.MF"
+  )
 
   get_target_property(RVOJava_CIRCLE_JAR_FILE Circle JAR_FILE)
 
-  add_test(NAME Circle
-    COMMAND "${Java_JAVA_EXECUTABLE}" -jar "${RVOJava_CIRCLE_JAR_FILE}")
-  set_tests_properties(Circle PROPERTIES
-    LABELS medium
-    TIMEOUT 60)
+  add_test(
+    NAME Circle
+    COMMAND "${Java_JAVA_EXECUTABLE}" -jar "${RVOJava_CIRCLE_JAR_FILE}"
+  )
+  set_tests_properties(Circle PROPERTIES LABELS medium TIMEOUT 60)
 endif()
