@@ -127,6 +127,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -173,6 +175,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -220,6 +224,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -258,6 +264,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-bazel-
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -305,6 +313,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -355,6 +365,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -405,6 +417,8 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-gcc-${{ steps.setup.outputs.gcc }}-bazel-  # yamllint disable-line rule:line-length
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bazel test \
             --features=treat_warnings_as_errors \
@@ -418,6 +432,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
@@ -486,6 +502,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-bazel-
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           bazelisk test `
@@ -502,6 +520,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
@@ -567,6 +587,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-bazel-
       - name: build test package
+        env:
+          BAZELISK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           bazelisk test `
