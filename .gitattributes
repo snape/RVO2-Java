@@ -79,7 +79,6 @@ gradlew                text eol=lf linguist-vendored whitespace=trailing-space
 gradlew.bat            text eol=crlf linguist-vendored whitespace=trailing-space
 LICENSE                text linguist-documentation linguist-vendored whitespace-0
 README.md              linguist-documentation
-requirements.txt       whitespace-2
 
 .github/**             export-ignore
 .github/**/*.md        linguist-documentation
