@@ -148,6 +148,8 @@ and on a daily schedule:
   CMake file formatting with gersemi.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
+- [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml): measures
+  cyclomatic complexity with lizard.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
   lints Markdown files with markdownlint.
 - [`.github/workflows/reuse.yml`](.github/workflows/reuse.yml): verifies
@@ -262,6 +264,8 @@ treated as errors in CI:
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for Java via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **lizard**: cyclomatic complexity analysis via
+  [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
   (workflow validation), REUSE compliance, case-conflict detection, and
   trailing-whitespace removal via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
