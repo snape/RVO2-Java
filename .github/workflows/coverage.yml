@@ -1,0 +1,149 @@
+#
+# coverage.yml
+# RVO2 Library Java
+#
+# SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Please send all bug reports to <geom@cs.unc.edu>.
+#
+# The authors may be contacted via:
+#
+# Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha
+# Dept. of Computer Science
+# 201 S. Columbia St.
+# Frederick P. Brooks, Jr. Computer Science Bldg.
+# Chapel Hill, N.C. 27599-3175
+# United States of America
+#
+# <https://gamma.cs.unc.edu/RVO2/>
+#
+
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+---
+name: coverage
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.java'
+      - '**/*.gradle*'
+      - '**/gradle-wrapper.properties'
+      - .codecov.yml
+      - .github/workflows/coverage.yml
+      - codecov.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.java'
+      - '**/*.gradle*'
+      - '**/gradle-wrapper.properties'
+      - .codecov.yml
+      - .github/workflows/coverage.yml
+      - codecov.yml
+  schedule:
+    - cron: '0 21 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  coverage:
+    name: coverage
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 30
+    steps:
+      - name: setup
+        run: |
+          apt-get -qq -o APT::Acquire::Retries=4 update \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
+          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+              --no-install-recommends install \
+            ca-certificates \
+            curl \
+            git \
+            gpg \
+            openjdk-25-jdk
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        shell: bash
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ubuntu-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
+          restore-keys: ubuntu-gradle-
+      - name: coverage
+        run: |
+          cat <<'EOF' > /tmp/jacoco.init.gradle
+          gradle.projectsLoaded {
+              def jacocoDir = rootProject.layout.buildDirectory.dir('jacoco')
+              allprojects { proj ->
+                  proj.apply plugin: 'jacoco'
+                  proj.tasks.withType(JavaExec).configureEach { task ->
+                      proj.jacoco.applyTo(task)
+                      task.extensions.getByName('jacoco').destinationFile =
+                          jacocoDir.map {
+                              it.file("${proj.name}.exec")
+                          }.get().asFile
+                  }
+                  proj.plugins.withId('java-library') {
+                      proj.tasks.named('jacocoTestReport') {
+                          dependsOn ':blocks:run', ':circle:run'
+                          executionData proj.fileTree(jacocoDir).include('*.exec')
+                          reports {
+                              xml.required = true
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+          ./gradlew --dependency-verification off \
+            --init-script /tmp/jacoco.init.gradle \
+            :blocks:run :circle:run :rvo:jacocoTestReport --no-daemon
+        shell: bash
+      - name: upload
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-xml
+          path: rvo/build/reports/jacoco/test/jacocoTestReport.xml
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: upload to codecov
+        if: >-
+          github.event_name == 'push' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: codecov/codecov-action@v7.1.1
+        with:
+          disable_search: true
+          fail_ci_if_error: true
+          files: rvo/build/reports/jacoco/test/jacocoTestReport.xml
+          token: ${{ secrets.CODECOV_TOKEN }}

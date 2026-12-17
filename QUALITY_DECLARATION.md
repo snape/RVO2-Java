@@ -139,6 +139,10 @@ and on a daily schedule:
   CodeQL semantic code analysis for Java on a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
+- [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml):
+  measures code coverage with JaCoCo on Ubuntu, publishes an XML report
+  artifact, and uploads results to Codecov for pushes and same-repository pull
+  requests.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
 - [`.github/workflows/gradle.yml`](.github/workflows/gradle.yml): builds and tests
@@ -237,10 +241,12 @@ for individual API functions are not currently present.
 
 ### Coverage [4.iii]
 
-Code coverage is not currently tracked. The three simulation scenarios provide
-broad functional coverage of the library, but no formal coverage measurement
-or policy is in place. This is a known gap relative to Quality Level 2
-requirements.
+Code coverage is measured in CI on Ubuntu via
+[`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using JaCoCo
+over the simulation scenarios when Java or Gradle files change (and on a daily
+schedule). XML reports are published as workflow artifacts and uploaded to
+Codecov on pushes and same-repository pull requests (skipped for fork pull
+requests).
 
 ### Performance [4.iv]
 
