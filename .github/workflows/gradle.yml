@@ -103,10 +103,13 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             git \
-            java-25-openjdk-devel
+            java-25-openjdk-devel) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            java-25-openjdk-devel)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -194,10 +197,13 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             git \
-            java-25-openjdk-devel
+            java-25-openjdk-devel) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            java-25-openjdk-devel)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1

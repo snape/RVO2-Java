@@ -102,14 +102,21 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             gcc-c++ \
             git \
             java-25-openjdk-headless \
             python3 \
             wget \
-            which
+            which) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            gcc-c++ \
+            git \
+            java-25-openjdk-headless \
+            python3 \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -199,14 +206,21 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             gcc-c++ \
             git \
             java-25-openjdk-headless \
             python3 \
             wget \
-            which
+            which) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            gcc-c++ \
+            git \
+            java-25-openjdk-headless \
+            python3 \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
