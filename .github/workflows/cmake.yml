@@ -83,7 +83,8 @@ on:  # yamllint disable-line rule:truthy
       - gradlew
       - gradlew.bat
   schedule:
-    - cron: '7 21 * * *'
+    - cron: '7 21 * * 1,4'
+    - cron: '7 21 * * 0,2,3,5,6'
 
 permissions:
   contents: read
@@ -102,7 +103,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             cmake \
             git \
@@ -220,7 +221,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             cmake \
             git \
@@ -252,16 +253,20 @@ jobs:
 
   cmake-macos:
     name: cmake macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 21 * * 1,4'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             cmake \
             git \
-            openjdk
+            openjdk) || (sleep 15; brew install -q \
+            cmake \
+            git \
+            openjdk)
           java_home="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
           echo "JAVA_HOME=${java_home}" >> "$GITHUB_ENV"
           echo "$(brew --prefix openjdk)/bin" >> "$GITHUB_PATH"
@@ -302,13 +307,19 @@ jobs:
       - name: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             cmake \
             git \
             java-25-openjdk-devel \
             make \
-            rpm-build
+            rpm-build) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            cmake \
+            git \
+            java-25-openjdk-devel \
+            make \
+            rpm-build)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1

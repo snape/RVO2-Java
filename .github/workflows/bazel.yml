@@ -81,7 +81,8 @@ on:  # yamllint disable-line rule:truthy
       - gradlew
       - gradlew.bat
   schedule:
-    - cron: '7 20 * * *'
+    - cron: '7 20 * * 0,3'
+    - cron: '7 20 * * 1,2,4,5,6'
 
 permissions:
   contents: read
@@ -101,7 +102,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             gcc-c++ \
             git \
@@ -198,7 +199,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             gcc-c++ \
             git \
@@ -239,15 +240,18 @@ jobs:
 
   bazel-macos:
     name: bazel macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 20 * * 0,3'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             bazelisk \
-            git
+            git) || (sleep 15; brew install -q \
+            bazelisk \
+            git)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_NO_ANALYTICS: 1
@@ -287,14 +291,21 @@ jobs:
         id: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             gcc-c++ \
             git \
             java-25-openjdk-headless \
             python3 \
             wget \
-            which
+            which) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            gcc-c++ \
+            git \
+            java-25-openjdk-headless \
+            python3 \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
