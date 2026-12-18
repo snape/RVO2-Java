@@ -83,7 +83,8 @@ on:  # yamllint disable-line rule:truthy
       - .gersemirc.yml
       - CMakePresets.json
   schedule:
-    - cron: '7 22 * * *'
+    - cron: '7 22 * * 2,6'
+    - cron: '7 22 * * 0,1,3,4,5'
 
 permissions:
   contents: read
@@ -102,10 +103,13 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             git \
-            java-25-openjdk-devel
+            java-25-openjdk-devel) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            java-25-openjdk-devel)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -117,8 +121,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: almalinux-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: almalinux-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -149,8 +153,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: alpine-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: alpine-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: sh
@@ -178,8 +182,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: arch-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: arch-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -193,10 +197,13 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             git \
-            java-25-openjdk-devel
+            java-25-openjdk-devel) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            java-25-openjdk-devel)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -208,23 +215,26 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: fedora-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: fedora-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
 
   gradle-macos:
     name: gradle macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 22 * * 2,6'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             git \
-            openjdk
+            openjdk) || (sleep 15; brew install -q \
+            git \
+            openjdk)
           java_home="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
           echo "JAVA_HOME=${java_home}" >> "$GITHUB_ENV"
           echo "$(brew --prefix openjdk)/bin" >> "$GITHUB_PATH"
@@ -244,8 +254,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-${{ runner.arch }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: ${{ runner.os }}-${{ runner.arch }}-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: zsh -efuo pipefail {0}
@@ -259,10 +269,13 @@ jobs:
       - name: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             git \
-            java-25-openjdk-devel
+            java-25-openjdk-devel) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            git \
+            java-25-openjdk-devel)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -274,8 +287,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: opensuse-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: opensuse-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -308,8 +321,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ubuntu-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: ubuntu-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -342,8 +355,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ubuntu-arm64-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}  # yamllint disable-line rule:line-length
-          restore-keys: ubuntu-arm64-gradle-
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash

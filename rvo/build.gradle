@@ -43,6 +43,9 @@ description = 'Optimal Reciprocal Collision Avoidance for Java'
 version = '2.0.0'
 
 repositories {
+    maven {
+        url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+    }
     mavenCentral()
 }
 
