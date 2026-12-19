@@ -167,10 +167,15 @@ jobs:
     steps:
       - name: setup
         run: |
-          pacman --needed --noconfirm --noprogressbar -S -u -y \
+          (pacman --needed --noconfirm --noprogressbar -S -u -y \
             ca-certificates \
             git \
-            jdk25-openjdk
+            jdk25-openjdk) \
+            || (sleep 15; pacman --needed --noconfirm \
+                --noprogressbar -S -u -y \
+            ca-certificates \
+            git \
+            jdk25-openjdk)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -303,11 +308,16 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             git \
-            openjdk-25-jdk
+            openjdk-25-jdk) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            git \
+            openjdk-25-jdk)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -337,11 +347,16 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             git \
-            openjdk-25-jdk
+            openjdk-25-jdk) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            git \
+            openjdk-25-jdk)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
