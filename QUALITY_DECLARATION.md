@@ -68,12 +68,12 @@ requirement listed in the Package Requirements for Quality Level 2 in
 ### Version Scheme [1.i]
 
 `RVO2 Library Java` uses [Semantic Versioning 2.0.0](https://semver.org/), and
-is at version `2.1.0`. The version is declared in `CMakeLists.txt` and
+is at version `2.0.0`. The version is declared in `CMakeLists.txt` and
 `MODULE.bazel`.
 
 ### Version Stability [1.ii]
 
-`RVO2 Library Java` is at a stable version (`2.1.0`), which is greater than
+`RVO2 Library Java` is at a stable version (`2.0.0`), which is greater than
 `1.0.0`.
 
 ### Public API Declaration [1.iii]
@@ -136,7 +136,8 @@ and on a daily schedule:
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64). CMake builds
   enable `BUILD_DOCUMENTATION`, `BUILD_TESTING`, and `WARNINGS_AS_ERRORS`.
 - [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml): runs GitHub
-  CodeQL semantic code analysis for Java on a weekly schedule.
+  CodeQL semantic code analysis for Java on every push, pull request, and on
+  a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
 - [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml):
@@ -257,24 +258,42 @@ processing), but no automated performance benchmarks are run in CI.
 
 ### Linters and Static Analysis [4.v]
 
-The following linters and static analysis tools are enforced, with all warnings
-treated as errors in CI:
+The following linters and formatters are enforced, with all warnings treated as
+errors in CI (except `yamllint` line-length warnings, since CI runs without
+`--strict`):
 
+- **actionlint**: workflow validation via
+  [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml)
+- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml)
+- **check-jsonschema**: JSON and YAML schema validation via
+  [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **checkstyle**: code style enforcement via
   [`config/checkstyle/checkstyle.xml`](config/checkstyle/checkstyle.xml)
-- **ErrorProne**: static analysis via the `net.ltgt.errorprone` Gradle plugin
-- **NullAway**: null safety enforcement via ErrorProne with
-  `NullAway:AnnotatedPackages = edu.unc.cs.gamma.rvo`
-- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
-- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
-  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for Java via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **codespell**: spell checking via
+  [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml)
+- **ErrorProne**: static analysis via the `net.ltgt.errorprone` Gradle plugin
+- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
+  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
+  [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
 - **lizard**: cyclomatic complexity analysis via
   [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
+- **markdownlint**: Markdown linting via
+  [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml)
+- **NullAway**: null safety enforcement via ErrorProne with
+  `NullAway:AnnotatedPackages = edu.unc.cs.gamma.rvo`
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
-  (workflow validation), REUSE compliance, case-conflict detection, and
-  trailing-whitespace removal via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+  (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
+  merge-conflict detection, end-of-file and trailing-whitespace normalization
+  via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+- **validate-cff**: CFF schema validation via
+  [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
+- **yamllint**: YAML file linting via
+  [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml) and
+  [`.yamllint.yaml`](.yamllint.yaml)
 
 ## Dependencies [5]
 
