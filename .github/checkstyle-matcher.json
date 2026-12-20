@@ -1,0 +1,18 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "checkstyle",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^\\[ant:checkstyle\\] \\[(?:ERROR|WARN)\\] (.+?):(\\d+):(?:(\\d+):)? (.+) \\[([^\\]]+)\\]$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4,
+          "code": 5
+        }
+      ]
+    }
+  ]
+}

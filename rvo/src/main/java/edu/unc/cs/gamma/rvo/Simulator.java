@@ -36,6 +36,7 @@ package edu.unc.cs.gamma.rvo;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.jspecify.annotations.Nullable;
 
 /** Defines the simulation. */
 public class Simulator {
@@ -47,7 +48,7 @@ public class Simulator {
   final KdTree kdTree = new KdTree();
   double timeStep = 0.0;
 
-  private Agent defaultAgent = null;
+  private @Nullable Agent defaultAgent = null;
   private double globalTime = 0.0;
 
   /**
@@ -184,11 +185,10 @@ public class Simulator {
     kdTree.buildAgentTree();
 
     agents.parallelStream()
-        .forEach(
-            agent -> {
-              agent.computeNeighbors();
-              agent.computeNewVelocity();
-            });
+        .forEach(agent -> {
+          agent.computeNeighbors();
+          agent.computeNewVelocity();
+        });
 
     agents.parallelStream().forEach(agent -> agent.update());
 

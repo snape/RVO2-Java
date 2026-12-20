@@ -1,0 +1,73 @@
+// -*- mode: groovy; -*-
+// vi: set ft=groovy:
+
+//
+// build.gradle
+// RVO2 Library Java
+//
+// SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
+// SPDX-License-Identifier: Apache-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// Please send all bug reports to <geom@cs.unc.edu>.
+//
+// The authors may be contacted via:
+//
+// Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha
+// Dept. of Computer Science
+// 201 S. Columbia St.
+// Frederick P. Brooks, Jr. Computer Science Bldg.
+// Chapel Hill, N.C. 27599-3175
+// United States of America
+//
+// <https://gamma.cs.unc.edu/RVO2/>
+//
+
+plugins {
+    id 'net.ltgt.errorprone' version '5.2.0' apply false
+}
+
+subprojects {
+    pluginManager.withPlugin('java') {
+        apply plugin: 'checkstyle'
+        apply plugin: 'net.ltgt.errorprone'
+
+        repositories {
+            maven {
+                url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+            }
+            mavenCentral()
+        }
+
+        checkstyle {
+            toolVersion = '14.5.0'
+            configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+            maxWarnings = 0
+        }
+
+        dependencies {
+            compileOnly 'org.jspecify:jspecify:1.0.0'
+            errorprone 'com.google.errorprone:error_prone_core:2.54.0'
+            errorprone 'com.uber.nullaway:nullaway:0.14.4'
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.compilerArgs << '-Werror'
+            options.errorprone {
+                check('NullAway', net.ltgt.gradle.errorprone.CheckSeverity.ERROR)
+                option('NullAway:AnnotatedPackages', 'edu.unc.cs.gamma.rvo')
+            }
+        }
+    }
+}

@@ -122,6 +122,38 @@ list(
   "${CMAKE_JAVA_TARGET_OUTPUT_DIR}/${RVOJava_COMMONS_MATH3_JAR_FILE_NAME}"
 )
 
+if(NOT RVOJava_JSPECIFY_JAR_FILE)
+  include(FetchContent)
+
+  FetchContent_Declare(
+    org_jspecify_jspecify
+    DOWNLOAD_NO_EXTRACT ON
+    URL
+      https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+      https://maven-central.storage-download.googleapis.com/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+    URL_HASH
+      SHA256=1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab
+  )
+
+  FetchContent_MakeAvailable(org_jspecify_jspecify)
+
+  find_jar(
+    RVOJava_JSPECIFY_JAR_FILE
+    NAMES jspecify
+    PATHS "${org_jspecify_jspecify_SOURCE_DIR}"
+    VERSIONS 1.0.0
+  )
+
+  if(RVOJava_JSPECIFY_JAR_FILE)
+    message(STATUS "Found jspecify JAR file: ${RVOJava_JSPECIFY_JAR_FILE}")
+    mark_as_advanced(RVOJava_JSPECIFY_JAR_FILE)
+  else()
+    message(FATAL_ERROR "Could NOT find jspecify JAR file")
+  endif()
+endif()
+
+list(APPEND CMAKE_JAVA_INCLUDE_PATH "${RVOJava_JSPECIFY_JAR_FILE}")
+
 set(RVOJava_DIR share/cmake/${PROJECT_NAME})
 set(RVOJava_DOC_DIR share/doc/${PROJECT_NAME})
 

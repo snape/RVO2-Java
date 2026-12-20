@@ -39,7 +39,7 @@ RVO2-Java is a Java library for Optimal Reciprocal Collision Avoidance (2D).
 
 - **Bazel:** `bazel test //...`
 - **CMake:** `cmake -B _build && cmake --build _build && ctest --test-dir _build`
-- **Gradle:** `./gradlew test`
+- **Gradle:** `./gradlew check`
 
 ## Conventions
 
@@ -53,4 +53,4 @@ RVO2-Java is a Java library for Optimal Reciprocal Collision Avoidance (2D).
 - Update `QUALITY_DECLARATION.md` if changes affect version, dependencies, or
   quality-level claims.
 - Before finishing, run `pre-commit run --all-files` (or check `buildifier`,
-  `codespell`, `gersemi`, `markdownlint`, `reuse lint`).
+  `codespell`, `gersemi`, `google-java-format`, `markdownlint`, `reuse lint`).

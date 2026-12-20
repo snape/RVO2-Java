@@ -123,6 +123,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -155,6 +160,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: sh
       - name: build package
         run: ./gradlew build --no-daemon
         shell: sh
@@ -189,6 +199,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -222,6 +237,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -261,6 +281,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: zsh -efuo pipefail {0}
@@ -294,6 +319,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -333,6 +363,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -372,6 +407,11 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+        shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
         shell: bash
@@ -391,6 +431,10 @@ jobs:
           distribution: microsoft
           java-version: 25
           cache: gradle
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+        shell: bash
       - name: build package
         run: gradlew.bat build --no-daemon
         shell: cmd
@@ -410,6 +454,10 @@ jobs:
           distribution: microsoft
           java-version: 25
           cache: gradle
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+        shell: bash
       - name: build package
         run: gradlew.bat build --no-daemon
         shell: cmd
