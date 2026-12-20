@@ -38,6 +38,7 @@ import java.util.List;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import org.apache.commons.math3.util.FastMath;
 import org.apache.commons.math3.util.Pair;
+import org.jspecify.annotations.Nullable;
 
 /** Defines k-D trees for agents and static obstacles in the simulation. */
 class KdTree {
@@ -55,21 +56,25 @@ class KdTree {
 
   /** Defines a node of an obstacle k-D tree. */
   private static class ObstacleTreeNode {
-    Obstacle obstacle = null;
-    ObstacleTreeNode left = null;
-    ObstacleTreeNode right = null;
+    final Obstacle obstacle;
+    @Nullable ObstacleTreeNode left = null;
+    @Nullable ObstacleTreeNode right = null;
+
+    ObstacleTreeNode(Obstacle obstacle) {
+      this.obstacle = obstacle;
+    }
   }
 
   /** The maximum size of an agent k-D tree leaf. */
   private static final int MAX_LEAF_SIZE = 10;
 
-  private Agent[] agents = null;
-  private AgentTreeNode[] agentTree = null;
-  private ObstacleTreeNode obstacleTree = null;
+  private Agent[] agents = new Agent[0];
+  private AgentTreeNode[] agentTree = new AgentTreeNode[0];
+  private @Nullable ObstacleTreeNode obstacleTree = null;
 
   /** Builds an agent k-D tree. */
   void buildAgentTree() {
-    if (agents == null || agents.length != Simulator.instance.agents.size()) {
+    if (agents.length != Simulator.instance.agents.size()) {
       agents = new Agent[Simulator.instance.agents.size()];
 
       for (int agentNo = 0; agentNo < agents.length; agentNo++) {
@@ -90,8 +95,6 @@ class KdTree {
 
   /** Builds an obstacle k-D tree. */
   void buildObstacleTree() {
-    obstacleTree = new ObstacleTreeNode();
-
     final List<Obstacle> obstacles = new ArrayList<>(Simulator.instance.obstacles.size());
 
     for (int obstacleNo = 0; obstacleNo < Simulator.instance.obstacles.size(); obstacleNo++) {
@@ -208,12 +211,10 @@ class KdTree {
    * @param obstacles A list of obstacles.
    * @return An obstacle k-D tree node.
    */
-  private static ObstacleTreeNode buildObstacleTreeRecursive(List<Obstacle> obstacles) {
+  private static @Nullable ObstacleTreeNode buildObstacleTreeRecursive(List<Obstacle> obstacles) {
     if (obstacles.isEmpty()) {
       return null;
     }
-
-    final ObstacleTreeNode node = new ObstacleTreeNode();
 
     int optimalSplit = 0;
     int minLeft = obstacles.size();
@@ -344,7 +345,7 @@ class KdTree {
       }
     }
 
-    node.obstacle = obstacleI1;
+    final ObstacleTreeNode node = new ObstacleTreeNode(obstacleI1);
     node.left = buildObstacleTreeRecursive(leftObstacles);
     node.right = buildObstacleTreeRecursive(rightObstacles);
 
@@ -414,7 +415,7 @@ class KdTree {
    * @param node The current obstacle k-D node.
    */
   private static void queryObstacleTreeRecursive(
-      Agent agent, double rangeSq, ObstacleTreeNode node) {
+      Agent agent, double rangeSq, @Nullable ObstacleTreeNode node) {
     if (node != null) {
       final Obstacle obstacle1 = node.obstacle;
       final Obstacle obstacle2 = obstacle1.next;
@@ -450,7 +451,7 @@ class KdTree {
    * @return True if q1 and q2 are mutually visible within the radius; false otherwise.
    */
   private static boolean queryVisibilityRecursive(
-      Vector2D q1, Vector2D q2, double radius, ObstacleTreeNode node) {
+      Vector2D q1, Vector2D q2, double radius, @Nullable ObstacleTreeNode node) {
     if (node == null) {
       return true;
     }

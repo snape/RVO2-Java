@@ -106,6 +106,13 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && curl -fsSL \
     https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash \
     | bash -s -- '' /usr/local/bin \
+  && mkdir -p /usr/local/share/java \
+  && curl -fsSL \
+    https://github.com/google/google-java-format/releases/download/v2.0.0/google-java-format-2.0.0-all-deps.jar \
+    -o /usr/local/share/java/google-java-format.jar \
+  && printf '#!/bin/sh\nexec java -jar /usr/local/share/java/google-java-format.jar "$@"\n' \
+    > /usr/local/bin/google-java-format \
+  && chmod +x /usr/local/bin/google-java-format \
   && pipx install --global \
     cffconvert \
     check-jsonschema \

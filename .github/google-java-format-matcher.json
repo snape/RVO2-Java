@@ -1,0 +1,15 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "google-java-format",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^(.+\\.java)$",
+          "file": 1,
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

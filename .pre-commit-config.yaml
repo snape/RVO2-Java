@@ -130,3 +130,10 @@ repos:
           sh -c 'command -v buildifier > /dev/null 2>&1 || exit 0;
           exec buildifier --lint=warn "$@"' --
         files: (^|/)(BUILD|WORKSPACE|WORKSPACE\.bzlmod)$|\.(bzl|bazel)$
+      - id: google-java-format
+        name: google-java-format
+        language: system
+        entry: >-
+          sh -c 'command -v google-java-format > /dev/null 2>&1 || exit 0;
+          exec google-java-format -i "$@"' --
+        types: [java]

@@ -71,6 +71,7 @@ class Agent {
   }
 
   /** Computes the new velocity of this agent. */
+  @SuppressWarnings("ReferenceEquality")
   void computeNewVelocity() {
     lines.clear();
 
@@ -426,6 +427,7 @@ class Agent {
    * @param rangeSq The squared range around this agent.
    * @return The squared range around this agent.
    */
+  @SuppressWarnings("ReferenceEquality")
   double insertAgentNeighbor(Agent agent, double rangeSq) {
     if (this != agent) {
       final double distSq = position.distanceSq(agent.position);
@@ -519,7 +521,9 @@ class Agent {
     }
 
     final double sqrtDiscriminant = FastMath.sqrt(discriminant);
+    @SuppressWarnings("checkstyle:LocalVariableName")
     double tLeft = -sqrtDiscriminant - dotProduct;
+    @SuppressWarnings("checkstyle:LocalVariableName")
     double tRight = sqrtDiscriminant - dotProduct;
 
     for (int i = 0; i < lineNo; i++) {

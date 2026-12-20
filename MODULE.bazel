@@ -54,12 +54,17 @@ http_jar(
     ],
 )
 
+http_jar(
+    name = "jspecify",
+    sha256 = "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+    urls = [
+        "https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+        "https://maven-central.storage-download.googleapis.com/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+    ],
+)
+
 bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
-
-non_module_deps = use_extension("//:extensions.bzl", "non_module_deps")
-use_repo(non_module_deps, "google_bazel_common")
-
 bazel_dep(name = "rules_license", version = "1.0.0")
 
 bazel_dep(name = "rules_python", version = "2.5.2", dev_dependency = True)

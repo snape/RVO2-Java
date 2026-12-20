@@ -131,6 +131,8 @@ and on a daily schedule:
 - [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml):
   validates [`compose.yaml`](compose.yaml) and [`renovate.json`](renovate.json)
   against their respective schemas.
+- [`.github/workflows/checkstyle.yml`](.github/workflows/checkstyle.yml):
+  enforces Google Java style with Checkstyle.
 - [`.github/workflows/cmake.yml`](.github/workflows/cmake.yml): builds and tests
   with CMake on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64). CMake builds
@@ -151,6 +153,8 @@ and on a daily schedule:
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
 - [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
   CMake file formatting with gersemi.
+- [`.github/workflows/google-java-format.yml`](.github/workflows/google-java-format.yml):
+  enforces Java code formatting via google-java-format.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
 - [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml): measures
@@ -186,8 +190,8 @@ simulation.
 ### Public API Documentation [3.ii]
 
 All public API elements are documented with Javadoc markup. HTML documentation
-is generated from the source using `cmake -DBUILD_DOCUMENTATION=ON`,
-`bazel build`, or `./gradlew javadoc`, and installed with the library.
+is generated from the source using `cmake -DBUILD_DOCUMENTATION=ON` or
+`./gradlew javadoc`, and installed with the library.
 
 ### License [3.iii]
 
@@ -269,7 +273,8 @@ errors in CI (except `yamllint` line-length warnings, since CI runs without
 - **check-jsonschema**: JSON and YAML schema validation via
   [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **checkstyle**: code style enforcement via
-  [`config/checkstyle/checkstyle.xml`](config/checkstyle/checkstyle.xml)
+  [`config/checkstyle/checkstyle.xml`](config/checkstyle/checkstyle.xml) and
+  [`.github/workflows/checkstyle.yml`](.github/workflows/checkstyle.yml)
 - **CodeQL**: GitHub's semantic code analysis for Java via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **codespell**: spell checking via
@@ -277,6 +282,8 @@ errors in CI (except `yamllint` line-length warnings, since CI runs without
 - **ErrorProne**: static analysis via the `net.ltgt.errorprone` Gradle plugin
 - **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **google-java-format**: Java code formatting enforced via
+  [`.github/workflows/google-java-format.yml`](.github/workflows/google-java-format.yml)
 - **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
   [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
 - **lizard**: cyclomatic complexity analysis via
