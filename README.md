@@ -83,7 +83,7 @@ simulation is fully accessible and manipulable during runtime.
 ![Bazel](https://github.com/snape/RVO2-Java/actions/workflows/bazel.yml/badge.svg?branch=main)
 ![CMake](https://github.com/snape/RVO2-Java/actions/workflows/cmake.yml/badge.svg?branch=main)
 ![Gradle](https://github.com/snape/RVO2-Java/actions/workflows/gradle.yml/badge.svg?branch=main)
-[![Codecov](https://codecov.io/gh/snape/RVO2-Java/graph/badge.svg?branch=main)](https://codecov.io/gh/snape/RVO2-Java)
+[![Codecov](https://codecov.io/gh/snape/RVO2-Java/graph/badge.svg?branch=main)](https://app.codecov.io/gh/snape/RVO2-Java/)
 
 <!-- REUSE-IgnoreStart -->
 SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill  
