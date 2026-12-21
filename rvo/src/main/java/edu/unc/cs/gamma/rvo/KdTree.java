@@ -44,21 +44,21 @@ import org.jspecify.annotations.Nullable;
 class KdTree {
   /** Defines a node of an agent k-D tree. */
   private static class AgentTreeNode {
-    int begin = 0;
-    int end = 0;
-    int left = 0;
-    int right = 0;
-    double maxX = 0.0;
-    double maxY = 0.0;
-    double minX = 0.0;
-    double minY = 0.0;
+    int begin;
+    int end;
+    int left;
+    int right;
+    double maxX;
+    double maxY;
+    double minX;
+    double minY;
   }
 
   /** Defines a node of an obstacle k-D tree. */
   private static class ObstacleTreeNode {
     final Obstacle obstacle;
-    @Nullable ObstacleTreeNode left = null;
-    @Nullable ObstacleTreeNode right = null;
+    @Nullable ObstacleTreeNode left;
+    @Nullable ObstacleTreeNode right;
 
     ObstacleTreeNode(Obstacle obstacle) {
       this.obstacle = obstacle;
@@ -70,7 +70,7 @@ class KdTree {
 
   private Agent[] agents = new Agent[0];
   private AgentTreeNode[] agentTree = new AgentTreeNode[0];
-  private @Nullable ObstacleTreeNode obstacleTree = null;
+  private @Nullable ObstacleTreeNode obstacleTree;
 
   /** Builds an agent k-D tree. */
   void buildAgentTree() {
@@ -305,9 +305,11 @@ class KdTree {
       final double j2LeftOfI = RVOMath.leftOf(obstacleI1.point, obstacleI2.point, obstacleJ2.point);
 
       if (j1LeftOfI >= -RVOMath.EPSILON && j2LeftOfI >= -RVOMath.EPSILON) {
-        leftObstacles.set(leftCounter++, obstacles.get(j));
+        leftObstacles.set(leftCounter, obstacles.get(j));
+        leftCounter++;
       } else if (j1LeftOfI <= RVOMath.EPSILON && j2LeftOfI <= RVOMath.EPSILON) {
-        rightObstacles.set(rightCounter++, obstacles.get(j));
+        rightObstacles.set(rightCounter, obstacles.get(j));
+        rightCounter++;
       } else {
         // Split obstacle j.
         final double t =
@@ -336,11 +338,15 @@ class KdTree {
         obstacleJ2.previous = newObstacle;
 
         if (j1LeftOfI > 0.0) {
-          leftObstacles.set(leftCounter++, obstacleJ1);
-          rightObstacles.set(rightCounter++, newObstacle);
+          leftObstacles.set(leftCounter, obstacleJ1);
+          leftCounter++;
+          rightObstacles.set(rightCounter, newObstacle);
+          rightCounter++;
         } else {
-          rightObstacles.set(rightCounter++, obstacleJ1);
-          leftObstacles.set(leftCounter++, newObstacle);
+          rightObstacles.set(rightCounter, obstacleJ1);
+          rightCounter++;
+          leftObstacles.set(leftCounter, newObstacle);
+          leftCounter++;
         }
       }
     }
@@ -365,9 +371,11 @@ class KdTree {
    * @return The squared range around the agent.
    */
   private double queryAgentTreeRecursive(Agent agent, double rangeSq, int node) {
+    double currentRangeSq = rangeSq;
+
     if (agentTree[node].end - agentTree[node].begin <= MAX_LEAF_SIZE) {
       for (int agentNo = agentTree[node].begin; agentNo < agentTree[node].end; agentNo++) {
-        rangeSq = agent.insertAgentNeighbor(agents[agentNo], rangeSq);
+        currentRangeSq = agent.insertAgentNeighbor(agents[agentNo], currentRangeSq);
       }
     } else {
       final double distanceSqLeft =
@@ -386,25 +394,25 @@ class KdTree {
                   FastMath.max(0.0, agent.position.getY() - agentTree[agentTree[node].right].maxY));
 
       if (distanceSqLeft < distanceSqRight) {
-        if (distanceSqLeft < rangeSq) {
-          rangeSq = queryAgentTreeRecursive(agent, rangeSq, agentTree[node].left);
+        if (distanceSqLeft < currentRangeSq) {
+          currentRangeSq = queryAgentTreeRecursive(agent, currentRangeSq, agentTree[node].left);
 
-          if (distanceSqRight < rangeSq) {
-            rangeSq = queryAgentTreeRecursive(agent, rangeSq, agentTree[node].right);
+          if (distanceSqRight < currentRangeSq) {
+            currentRangeSq = queryAgentTreeRecursive(agent, currentRangeSq, agentTree[node].right);
           }
         }
       } else {
-        if (distanceSqRight < rangeSq) {
-          rangeSq = queryAgentTreeRecursive(agent, rangeSq, agentTree[node].right);
+        if (distanceSqRight < currentRangeSq) {
+          currentRangeSq = queryAgentTreeRecursive(agent, currentRangeSq, agentTree[node].right);
 
-          if (distanceSqLeft < rangeSq) {
-            rangeSq = queryAgentTreeRecursive(agent, rangeSq, agentTree[node].left);
+          if (distanceSqLeft < currentRangeSq) {
+            currentRangeSq = queryAgentTreeRecursive(agent, currentRangeSq, agentTree[node].left);
           }
         }
       }
     }
 
-    return rangeSq;
+    return currentRangeSq;
   }
 
   /**

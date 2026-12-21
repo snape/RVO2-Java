@@ -46,10 +46,10 @@ public class Simulator {
   final List<Agent> agents = new ArrayList<>();
   final List<Obstacle> obstacles = new ArrayList<>();
   final KdTree kdTree = new KdTree();
-  double timeStep = 0.0;
+  double timeStep;
 
-  private @Nullable Agent defaultAgent = null;
-  private double globalTime = 0.0;
+  private @Nullable Agent defaultAgent;
+  private double globalTime;
 
   /**
    * Adds a new agent with default properties to the simulation.

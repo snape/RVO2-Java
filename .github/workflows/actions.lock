@@ -53,9 +53,17 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/markdownlint.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/pmd.yml':
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/reuse.yml':
         - 'actions/checkout@v7.0.1'
         - 'fsfe/reuse-action@v6.0.0'
+    '.github/workflows/spotbugs.yml':
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/validate-cff.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
