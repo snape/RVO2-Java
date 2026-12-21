@@ -129,10 +129,10 @@ if(NOT RVOJava_JSPECIFY_JAR_FILE)
     org_jspecify_jspecify
     DOWNLOAD_NO_EXTRACT ON
     URL
-      https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
-      https://maven-central.storage-download.googleapis.com/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+      https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+      https://maven-central.storage-download.googleapis.com/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
     URL_HASH
-      SHA256=1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab
+      SHA256=070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66
   )
 
   FetchContent_MakeAvailable(org_jspecify_jspecify)
@@ -141,7 +141,7 @@ if(NOT RVOJava_JSPECIFY_JAR_FILE)
     RVOJava_JSPECIFY_JAR_FILE
     NAMES jspecify
     PATHS "${org_jspecify_jspecify_SOURCE_DIR}"
-    VERSIONS 1.0.0
+    VERSIONS 1.0.1
   )
 
   if(RVOJava_JSPECIFY_JAR_FILE)

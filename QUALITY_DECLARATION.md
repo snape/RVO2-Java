@@ -319,7 +319,7 @@ None.
 - **Apache Commons Math** (`org.apache.commons:commons-math3:3.6.1`): provides
   the `Vector2D` type used throughout the public API. This is a widely-used,
   well-maintained Apache library.
-- **JSpecify** (`org.jspecify:jspecify:1.0.0`): provides standard null
+- **JSpecify** (`org.jspecify:jspecify:1.0.1`): provides standard null
   annotations used for static null safety analysis. This is a compile-time
   dependency only.
 
