@@ -71,7 +71,7 @@ repos:
           - errorprone
 
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.16.1
+    rev: v2.17.0
     hooks:
       - id: hadolint
         name: hadolint
