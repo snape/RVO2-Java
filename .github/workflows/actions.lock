@@ -24,7 +24,7 @@ workflows:
         - 'actions/setup-java@v6.3.0'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/codespell.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
@@ -37,15 +37,15 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
-    '.github/workflows/gradle.yml':
-        - 'actions/cache@v6.1.0'
-        - 'actions/checkout@v7.0.1'
-        - 'actions/setup-java@v6.3.0'
     '.github/workflows/gersemi.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/google-java-format.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/gradle.yml':
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
     '.github/workflows/hadolint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/lizard.yml':
@@ -114,8 +114,8 @@ dependencies:
         commit: 'sha1-676e2d560c9a403aa252096d99fcab3e1132b0f5'
         owner_id: 27927890
         repo_id: 244390200
-    'github/codeql-action@v4.39.6':
-        ref: 'v4.39.6'
-        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
