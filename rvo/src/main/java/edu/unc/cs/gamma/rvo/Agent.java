@@ -47,13 +47,13 @@ class Agent {
   Vector2D position = Vector2D.ZERO;
   Vector2D preferredVelocity = Vector2D.ZERO;
   Vector2D velocity = Vector2D.ZERO;
-  int id = 0;
-  int maxNeighbors = 0;
-  double maxSpeed = 0.0;
-  double neighborDistance = 0.0;
-  double radius = 0.0;
-  double timeHorizonAgents = 0.0;
-  double timeHorizonObstacles = 0.0;
+  int id;
+  int maxNeighbors;
+  double maxSpeed;
+  double neighborDistance;
+  double radius;
+  double timeHorizonAgents;
+  double timeHorizonObstacles;
 
   private Vector2D newVelocity = Vector2D.ZERO;
 
@@ -71,7 +71,7 @@ class Agent {
   }
 
   /** Computes the new velocity of this agent. */
-  @SuppressWarnings("ReferenceEquality")
+  @SuppressWarnings({"PMD.CompareObjectsWithEquals", "ReferenceEquality"})
   void computeNewVelocity() {
     lines.clear();
 
@@ -427,12 +427,14 @@ class Agent {
    * @param rangeSq The squared range around this agent.
    * @return The squared range around this agent.
    */
-  @SuppressWarnings("ReferenceEquality")
+  @SuppressWarnings({"PMD.CompareObjectsWithEquals", "ReferenceEquality"})
   double insertAgentNeighbor(Agent agent, double rangeSq) {
+    double currentRangeSq = rangeSq;
+
     if (this != agent) {
       final double distSq = position.distanceSq(agent.position);
 
-      if (distSq < rangeSq) {
+      if (distSq < currentRangeSq) {
         if (agentNeighbors.size() < maxNeighbors) {
           agentNeighbors.add(new Pair<>(distSq, agent));
         }
@@ -447,12 +449,12 @@ class Agent {
         agentNeighbors.set(i, new Pair<>(distSq, agent));
 
         if (agentNeighbors.size() == maxNeighbors) {
-          rangeSq = agentNeighbors.get(agentNeighbors.size() - 1).getFirst();
+          currentRangeSq = agentNeighbors.get(agentNeighbors.size() - 1).getFirst();
         }
       }
     }
 
-    return rangeSq;
+    return currentRangeSq;
   }
 
   /**

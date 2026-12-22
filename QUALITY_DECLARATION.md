@@ -161,8 +161,12 @@ and on a daily schedule:
   cyclomatic complexity with lizard.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
   lints Markdown files with markdownlint.
+- [`.github/workflows/pmd.yml`](.github/workflows/pmd.yml): runs PMD static
+  analysis and uploads SARIF reports.
 - [`.github/workflows/reuse.yml`](.github/workflows/reuse.yml): verifies
   REUSE license compliance.
+- [`.github/workflows/spotbugs.yml`](.github/workflows/spotbugs.yml): runs
+  SpotBugs static analysis and uploads SARIF reports.
 - [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml):
   validates [`CITATION.cff`](CITATION.cff) against the CFF schema.
 - [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml): lints
@@ -292,10 +296,14 @@ errors in CI (except `yamllint` line-length warnings, since CI runs without
   [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml)
 - **NullAway**: null safety enforcement via ErrorProne with
   `NullAway:AnnotatedPackages = edu.unc.cs.gamma.rvo`
+- **PMD**: static analysis via [`config/pmd/pmd.xml`](config/pmd/pmd.xml) and
+  [`.github/workflows/pmd.yml`](.github/workflows/pmd.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
   (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
   merge-conflict detection, end-of-file and trailing-whitespace normalization
   via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+- **SpotBugs**: bytecode static analysis via the `com.github.spotbugs` Gradle
+  plugin and [`.github/workflows/spotbugs.yml`](.github/workflows/spotbugs.yml)
 - **validate-cff**: CFF schema validation via
   [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
 - **yamllint**: YAML file linting via

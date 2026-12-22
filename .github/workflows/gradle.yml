@@ -127,6 +127,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -164,6 +165,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: sh
       - name: build package
         run: ./gradlew build --no-daemon
@@ -203,6 +205,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -241,6 +244,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -285,6 +289,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -323,6 +328,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -367,6 +373,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -411,6 +418,7 @@ jobs:
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/javac-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: ./gradlew build --no-daemon
@@ -434,6 +442,7 @@ jobs:
       - name: add problem matcher
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: gradlew.bat build --no-daemon
@@ -457,6 +466,7 @@ jobs:
       - name: add problem matcher
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/checkstyle-matcher.json"
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/pmd-matcher.json"
         shell: bash
       - name: build package
         run: gradlew.bat build --no-daemon

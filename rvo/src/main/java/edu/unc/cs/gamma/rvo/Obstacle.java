@@ -41,6 +41,6 @@ class Obstacle {
   Obstacle previous = this;
   Vector2D direction = Vector2D.ZERO;
   Vector2D point = Vector2D.ZERO;
-  int id = 0;
-  boolean convex = false;
+  int id;
+  boolean convex;
 }

@@ -35,13 +35,16 @@
 //
 
 plugins {
+    id 'com.github.spotbugs' version '6.5.15' apply false
     id 'net.ltgt.errorprone' version '5.2.0' apply false
 }
 
 subprojects {
     pluginManager.withPlugin('java') {
         apply plugin: 'checkstyle'
+        apply plugin: 'com.github.spotbugs'
         apply plugin: 'net.ltgt.errorprone'
+        apply plugin: 'pmd'
 
         repositories {
             maven {
@@ -56,6 +59,20 @@ subprojects {
             maxWarnings = 0
         }
 
+        pmd {
+            toolVersion = '7.30.0'
+            consoleOutput = true
+            ignoreFailures = false
+            ruleSets = []
+            ruleSetFiles = files(rootProject.file('config/pmd/pmd.xml'))
+        }
+
+        spotbugs {
+            effort = com.github.spotbugs.snom.Effort.valueOf('MAX')
+            reportLevel = com.github.spotbugs.snom.Confidence.valueOf('LOW')
+            ignoreFailures = false
+        }
+
         dependencies {
             compileOnly 'org.jspecify:jspecify:1.0.1'
             errorprone 'com.google.errorprone:error_prone_core:2.54.0'
@@ -67,6 +84,23 @@ subprojects {
             options.errorprone {
                 check('NullAway', net.ltgt.gradle.errorprone.CheckSeverity.ERROR)
                 option('NullAway:AnnotatedPackages', 'edu.unc.cs.gamma.rvo')
+            }
+        }
+
+        tasks.withType(Pmd).configureEach {
+            reports {
+                sarif.required = true
+            }
+        }
+
+        tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
+            reports {
+                sarif {
+                    required = true
+                }
+                text {
+                    required = true
+                }
             }
         }
     }
