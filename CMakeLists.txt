@@ -165,6 +165,11 @@ option(BUILD_DOCUMENTATION "Build documentation" OFF)
 option(ENABLE_INSTALLATION "Enable installation" ${PROJECT_IS_TOP_LEVEL})
 
 add_subdirectory(rvo/src/main/java)
+
+if(BUILD_TESTING)
+  add_subdirectory(rvo/src/test/java)
+endif()
+
 add_subdirectory(blocks/src/main/java)
 add_subdirectory(circle/src/main/java)
 
