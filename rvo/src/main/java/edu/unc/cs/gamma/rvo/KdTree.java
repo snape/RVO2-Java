@@ -72,6 +72,14 @@ class KdTree {
   private AgentTreeNode[] agentTree = new AgentTreeNode[0];
   private @Nullable ObstacleTreeNode obstacleTree;
 
+  /** Clears the k-D tree. */
+  @SuppressWarnings("PMD.NullAssignment")
+  void clear() {
+    agents = new Agent[0];
+    agentTree = new AgentTreeNode[0];
+    obstacleTree = null;
+  }
+
   /** Builds an agent k-D tree. */
   void buildAgentTree() {
     if (agents.length != Simulator.instance.agents.size()) {

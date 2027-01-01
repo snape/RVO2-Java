@@ -228,9 +228,14 @@ from the project README.
 
 ### Feature Testing [4.i]
 
-Three system-level simulation scenarios form the test suite, run via `ctest`
-(CMake), `bazel test` (Bazel), and `./gradlew test` (Gradle):
+Unit tests (JUnit 5) and three system-level simulation scenarios form the test
+suite, run via `ctest` (CMake), `bazel test` (Bazel), and `./gradlew test`
+(Gradle):
 
+- **Unit tests** (`rvo/src/test/`): `AvoidanceTest`, `EdgeCaseTest`,
+  `ObstacleTest`, and `SimulatorTest`, covering collision avoidance, symmetry
+  and oscillation stability, k-D tree recursion, obstacle handling, degenerate
+  edge cases, and simulation defaults.
 - **Blocks**: 100 agents split into four groups navigating through a narrow
   passage formed by four obstacles.
 - **Circle**: 250 agents initially distributed on a circle moving to their
@@ -238,23 +243,22 @@ Three system-level simulation scenarios form the test suite, run via `ctest`
 - **Roadmap**: The Blocks scenario augmented with roadmap-based global path
   planning.
 
-These scenarios exercise all documented features of the library, including
+Together, these tests exercise all documented features of the library, including
 agent management, obstacle processing, the k-D tree spatial index, and
 step-wise simulation.
 
 ### Public API Testing [4.ii]
 
-The three simulation scenarios collectively exercise all major public API
-functions of `Simulator`, `AgentParameters`, and `Line`. Dedicated unit tests
-for individual API functions are not currently present.
+The unit test suite and three simulation scenarios collectively exercise all
+major public API functions of `Simulator`, `AgentParameters`, and `Line`.
 
 ### Coverage [4.iii]
 
 Code coverage is measured in CI on Ubuntu via
 [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using JaCoCo
-over the simulation scenarios when Java or Gradle files change (and on a daily
-schedule). XML reports are published as workflow artifacts and uploaded to
-Codecov on pushes and same-repository pull requests (skipped for fork pull
+over the unit test suite (`:rvo:test`) when Java or Gradle files change (and on
+a daily schedule). XML reports are published as workflow artifacts and uploaded
+to Codecov on pushes and same-repository pull requests (skipped for fork pull
 requests).
 
 ### Performance [4.iv]
@@ -330,6 +334,8 @@ None.
 - **JSpecify** (`org.jspecify:jspecify:1.0.1`): provides standard null
   annotations used for static null safety analysis. This is a compile-time
   dependency only.
+- **JUnit 5** (test-only): used for the unit test suite in `rvo/src/test/`. Not
+  required at runtime.
 
 ## Platform Support [6]
 

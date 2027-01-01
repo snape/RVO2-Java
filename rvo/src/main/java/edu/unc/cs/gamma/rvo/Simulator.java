@@ -175,6 +175,17 @@ public class Simulator {
     return obstacleNo;
   }
 
+  /** Clears the simulation. */
+  @SuppressWarnings("PMD.NullAssignment")
+  public void clear() {
+    agents.clear();
+    obstacles.clear();
+    defaultAgent = null;
+    globalTime = 0.0;
+    timeStep = 0.0;
+    kdTree.clear();
+  }
+
   /**
    * Performs a simulation step and updates the two-dimensional position and two-dimensional
    * velocity of each agent.

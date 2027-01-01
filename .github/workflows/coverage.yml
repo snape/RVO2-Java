@@ -123,7 +123,7 @@ jobs:
                   }
                   proj.plugins.withId('java-library') {
                       proj.tasks.named('jacocoTestReport') {
-                          dependsOn ':blocks:run', ':circle:run'
+                          dependsOn ':rvo:test'
                           executionData proj.fileTree(jacocoDir).include('*.exec')
                           reports {
                               xml.required = true
@@ -135,7 +135,7 @@ jobs:
           EOF
           ./gradlew --dependency-verification off \
             --init-script /tmp/jacoco.init.gradle \
-            :blocks:run :circle:run :rvo:jacocoTestReport --no-daemon
+            :rvo:test :rvo:jacocoTestReport --no-daemon
         shell: bash
       - name: upload
         uses: actions/upload-artifact@v7.0.2
@@ -144,6 +144,14 @@ jobs:
           path: rvo/build/reports/jacoco/test/jacocoTestReport.xml
           retention-days: 7
           if-no-files-found: ignore
+      - name: upload test results
+        if: >-
+          !cancelled() && (github.event_name == 'push' ||
+          github.event.pull_request.head.repo.full_name == github.repository)
+        uses: codecov/test-results-action@v1.2.1
+        with:
+          files: rvo/build/test-results/test/TEST-*.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
       - name: upload to codecov
         if: >-
           github.event_name == 'push' ||
